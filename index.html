@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>CyberTorque — Amit Kumar Mahato | Cyber Security & Digital Forensics</title>
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+<script src="https://kit.fontawesome.com/7c2b2b6d2c.js" crossorigin="anonymous"></script>
+<style>
+:root{--neon-green:#00ff66; --neon-cyan:#00d1ff; --neon-blue:#6be3ff; --bg:#02040a;}
+html,body{height:100%;}
+body{font-family:Inter,system-ui,Segoe UI,Roboto,Arial; background:linear-gradient(180deg,#001219 0%, #00060a 100%); color:#e6f7ff; margin:0; -webkit-font-smoothing:antialiased; overflow-x:hidden;}
+/* fixed emblem */
+.emblem{position:fixed; top:18px; left:18px; z-index:60; width:64px; height:64px; border-radius:10px; display:flex; align-items:center; justify-content:center; background:linear-gradient(180deg, rgba(0,0,0,0.4), rgba(255,255,255,0.02)); border:1px solid rgba(255,255,255,0.04); box-shadow:0 6px 30px rgba(0,255,102,0.06); cursor:pointer; transition:transform .2s ease, box-shadow .2s ease; }
+.emblem img{width:56px; height:56px; object-fit:contain; filter:drop-shadow(0 0 12px rgba(0,255,102,0.45)); opacity:0.95;}
+.emblem:hover{transform:scale(1.06); box-shadow:0 12px 50px rgba(0,255,102,0.18);}
+
+/* matrix canvas */
+#matrixCanvas{position:fixed; inset:0; z-index:0;}
+
+/* hero */
+.header{position:relative; z-index:20; padding:40px 20px 20px 20px; max-width:1100px; margin:0 auto;}
+.hero-card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.04); padding:28px; border-radius:14px; backdrop-filter: blur(6px); box-shadow:0 12px 40px rgba(0,0,0,0.6); display:flex; gap:20px; align-items:flex-start;}
+.banner{flex:1;}
+h1{font-size:40px; margin:0; line-height:1; font-weight:800; background:linear-gradient(90deg,var(--neon-green),var(--neon-cyan)); -webkit-background-clip:text; color:transparent; text-shadow:0 0 18px rgba(0,255,102,0.12);}
+.admin{font-family:'Share Tech Mono', monospace; color:rgba(107,227,255,0.9); margin-top:6px; font-size:12px; opacity:0.95;}
+.subtitle{margin-top:10px; color:#bfefff; font-size:14px;}
+
+/* glow and cards */
+.glass{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border:1px solid rgba(255,255,255,0.03); border-radius:12px; padding:18px; backdrop-filter: blur(6px);}
+.section-title{color:var(--neon-cyan); text-shadow:0 0 12px rgba(0,209,255,0.08); font-weight:600;}
+
+/* project cards */
+.project-grid{display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:14px; margin-top:16px;}
+.project{border-radius:12px; padding:16px; border:1px solid rgba(255,255,255,0.03); transition:transform .25s ease, box-shadow .25s ease; background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.02));}
+.project:hover{transform:translateY(-8px); box-shadow:0 20px 60px rgba(0,209,255,0.06);}
+
+/* footer */
+.footer{margin-top:40px; padding:28px; text-align:center; color:#9fdfff;}
+
+/* visitor counter */
+.visitor-counter{position:fixed; right:18px; bottom:18px; z-index:55; background:rgba(0,0,0,0.45); border:1px solid rgba(0,255,102,0.06); padding:10px 12px; border-radius:10px; font-family:'Share Tech Mono', monospace; color:var(--neon-green); box-shadow:0 8px 30px rgba(0,255,102,0.06);}
+
+/* responsive */
+@media (max-width:800px){h1{font-size:28px;} .hero-card{flex-direction:column;} .emblem{width:56px;height:56px; left:12px; top:12px;}}
+
+/* typing effect */
+.typing{font-family:'Share Tech Mono', monospace; color:#9ff7d6; font-size:13px; margin-top:10px;}
+.cursor{display:inline-block; width:10px; background:var(--neon-cyan); margin-left:6px; animation:blink 1s steps(2) infinite;}
+@keyframes blink{50%{opacity:0;}}
+
+/* small reveal */
+.fade{opacity:0; transform:translateY(8px); transition:all .6s ease;}
+.show{opacity:1; transform:none;}
+</style>
+</head>
+<body>
+
+<!-- fixed emblem top-left -->
+<div class="emblem" id="emblem" title="CyberTorque — back to top">
+  <img src="assets/logo.png" alt="CyberTorque Logo" />
+</div>
+
+<canvas id="matrixCanvas"></canvas>
+
+<header class="header">
+  <div class="hero-card">
+    <div class="banner">
+      <h1>CyberTorque</h1>
+      <div class="admin">Admin: Amit Kumar Mahato</div>
+      <div class="subtitle">M.Sc. Cyber Security & Digital Forensics • CEH v12 • Aditya University</div>
+      <div class="typing" id="typing"></div>
+      <div style="margin-top:14px;">
+        <a href="https://www.linkedin.com/in/amit-kumar-mahato-859206226" target="_blank" class="px-3 py-2 rounded-md" style="background:linear-gradient(90deg,var(--neon-cyan),var(--neon-blue)); color:#001014; font-weight:600; margin-right:8px; text-decoration:none;">LinkedIn</a>
+        <a href="https://tryhackme.com/p/cybertorque" target="_blank" class="px-3 py-2 rounded-md" style="background:linear-gradient(90deg,var(--neon-green),var(--neon-cyan)); color:#001014; font-weight:600; text-decoration:none;">TryHackMe</a>
+        <a href="https://github.com/winxx-ops" target="_blank" class="px-3 py-2 rounded-md" style="border:1px solid rgba(255,255,255,0.04); color:#bfefff; text-decoration:none;">GitHub</a>
+      </div>
+    </div>
+    <div style="width:320px;">
+      <div class="glass">
+        <div style="font-size:12px; color:#bfefff; font-weight:600;">Profile</div>
+        <div style="margin-top:8px; color:#cfeefc; font-size:13px;">Open to internships & remote roles • India</div>
+        <hr style="border:none; border-top:1px solid rgba(255,255,255,0.04); margin:12px 0;">
+        <div style="font-size:12px; color:#9fdfff;">Core Skills</div>
+        <div style="margin-top:8px;">
+          <div style="font-size:12px; color:#cfeefc; display:flex; justify-content:space-between;"><span>Nmap / Scanning</span><span>85%</span></div>
+          <div style="height:8px; background:rgba(255,255,255,0.04); border-radius:999px; overflow:hidden; margin-top:6px;"><div style="width:85%; height:100%; background:linear-gradient(90deg,var(--neon-green),var(--neon-cyan));"></div></div>
+          <div style="height:8px; background:rgba(255,255,255,0.04); border-radius:999px; overflow:hidden; margin-top:8px;"><div style="width:82%; height:100%; background:linear-gradient(90deg,var(--neon-green),var(--neon-cyan));"></div></div>
+          <div style="height:8px; background:rgba(255,255,255,0.04); border-radius:999px; overflow:hidden; margin-top:8px;"><div style="width:80%; height:100%; background:linear-gradient(90deg,var(--neon-green),var(--neon-cyan));"></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main style="position:relative; z-index:20; max-width:1100px; margin:0 auto; padding:20px;">
+  <section class="fade" id="projects">
+    <h2 class="section-title">Featured Projects & Case Studies</h2>
+    <div class="project-grid">
+      <div class="project">
+        <h3 style="margin:0; font-weight:700;">Digital Forensic Investigation (Autopsy)</h3>
+        <p style="color:#bfefff; font-size:13px; margin-top:8px;">Simulated forensic analysis — timeline reconstruction, file carving, evidence packaging.</p>
+        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;"><div style="font-size:12px; color:#9fdfff;">Tools: Autopsy, FTK</div><a href="#" style="font-size:12px; color:var(--neon-cyan);">Read writeup</a></div>
+      </div>
+      <div class="project">
+        <h3 style="margin:0; font-weight:700;">Network Traffic Analysis (Wireshark)</h3>
+        <p style="color:#bfefff; font-size:13px; margin-top:8px;">Analyzed PCAPs to identify exfiltration, malicious C2 patterns, and anomalous DNS behavior.</p>
+        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;"><div style="font-size:12px; color:#9fdfff;">Tools: Wireshark, Zeek</div><a href="#" style="font-size:12px; color:var(--neon-cyan);">View samples</a></div>
+      </div>
+      <div class="project">
+        <h3 style="margin:0; font-weight:700;">SIEM Threat Detection Usecase</h3>
+        <p style="color:#bfefff; font-size:13px; margin-top:8px;">Correlation rules to detect brute-force and lateral movement; incident response playbook.</p>
+        <div style="margin-top:10px; display:flex; justify-content:space-between; align-items:center;"><div style="font-size:12px; color:#9fdfff;">Tools: Splunk / ELK</div><a href="#" style="font-size:12px; color:var(--neon-cyan);">Download report</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fade" style="margin-top:28px;" id="skills">
+    <h2 class="section-title">Skills & Tools</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px,1fr)); gap:14px; margin-top:12px;">
+      <div class="glass">
+        <strong>Forensics & Analysis</strong>
+        <ul style="margin-top:8px; color:#cfeefc; font-size:13px;"><li>Autopsy, Magnet AXIOM, FTK, Cellebrite UFED</li><li>Timeline analysis, data carving</li></ul>
+      </div>
+      <div class="glass">
+        <strong>Penetration Testing</strong>
+        <ul style="margin-top:8px; color:#cfeefc; font-size:13px;"><li>Nmap, Metasploit, Burp Suite, Wireshark</li><li>AD auditing, firewall rules</li></ul>
+      </div>
+      <div class="glass">
+        <strong>Scripting & Automation</strong>
+        <p style="margin-top:8px; color:#cfeefc; font-size:13px;">Bash, Python for parsing and automation</p>
+      </div>
+      <div class="glass">
+        <strong>SIEM & Threat Detection</strong>
+        <p style="margin-top:8px; color:#cfeefc; font-size:13px;">Splunk, ELK — dashboards, correlation rules</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fade" style="margin-top:28px;" id="certifications">
+    <h2 class="section-title">Certifications & Achievements</h2>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(220px,1fr)); gap:12px; margin-top:12px;">
+      <div class="glass"><strong>EC-Council</strong><div style="color:#cfeefc; margin-top:6px;">Certified Ethical Hacker (CEH v12)</div></div>
+      <div class="glass"><strong>Competitions</strong><div style="color:#cfeefc; margin-top:6px;">1st place — Diamond League</div></div>
+      <div class="glass"><strong>Workshops</strong><div style="color:#cfeefc; margin-top:6px;">Cyber Threat Intelligence Workshop</div></div>
+    </div>
+  </section>
+
+  <section class="fade" style="margin-top:28px;" id="research">
+    <h2 class="section-title">Research Interests</h2>
+    <div class="glass" style="margin-top:12px;"><ul style="color:#cfeefc;"><li>Digital Evidence Acquisition & Validation</li><li>Cloud Forensics & Data Recovery</li><li>Threat Hunting & Malware Attribution</li></ul></div>
+  </section>
+
+  <section class="fade" style="margin-top:28px;" id="contact">
+    <h2 class="section-title">Contact & Links</h2>
+    <div style="display:flex; gap:12px; align-items:center; margin-top:12px;">
+      <a href="mailto:youremail@example.com" class="glass" style="padding:10px 14px; text-decoration:none; color:#bfeefc;">Email me</a>
+      <a href="https://github.com/winxx-ops" target="_blank" class="glass" style="padding:10px 14px; text-decoration:none; color:#bfeefc;">GitHub</a>
+      <a href="https://www.linkedin.com/in/amit-kumar-mahato-859206226" target="_blank" class="glass" style="padding:10px 14px; text-decoration:none; color:#bfeefc;">LinkedIn</a>
+    </div>
+  </section>
+</main>
+
+<div class="visitor-counter" id="visitor">Visitors: <span id="vcount">0</span></div>
+
+<footer class="footer">
+  <div style="height:4px; width:80%; margin:0 auto; background:linear-gradient(90deg,var(--neon-green),var(--neon-cyan)); box-shadow:0 6px 30px rgba(0,255,102,0.08);"></div>
+  <div style="margin-top:12px; color:#9fdfff;">© 2025 Amit Kumar Mahato — CyberTorque</div>
+</footer>
+
+<script>
+// matrix falling code
+const canvas = document.getElementById('matrixCanvas');
+const ctx = canvas.getContext('2d');
+let w = canvas.width = window.innerWidth;
+let h = canvas.height = window.innerHeight;
+const cols = Math.floor(w / 16) + 1;
+const ypos = Array(cols).fill(0);
+
+function matrixStep(){
+  ctx.fillStyle = 'rgba(0,0,0,0.15)';
+  ctx.fillRect(0,0,w,h);
+
+  ctx.fillStyle = 'rgba(0,255,102,0.85)';
+  ctx.font = '14px "Share Tech Mono"';
+  for(let i=0;i<ypos.length;i++){
+    const text = String.fromCharCode(33 + Math.random() * 94);
+    const x = i * 16;
+    ctx.fillText(text, x, ypos[i]);
+    if(ypos[i] > h + 1000) ypos[i] = Math.random() * -100;
+    ypos[i] += 18 + Math.random()*10;
+  }
+}
+setInterval(matrixStep, 50);
+window.addEventListener('resize', ()=>{w=canvas.width=window.innerWidth; h=canvas.height=window.innerHeight;});
+
+// typing effect
+const phrases = ['Ethical Hacker', 'Digital Forensics', 'Threat Intelligence', 'OSINT Specialist'];
+let pIndex = 0, charIndex = 0;
+const typingEl = document.getElementById('typing');
+function typeNext(){
+  if(charIndex <= phrases[pIndex].length){
+    typingEl.textContent = phrases[pIndex].slice(0,charIndex);
+    charIndex++;
+    setTimeout(typeNext, 80);
+  } else {
+    setTimeout(()=>{ charIndex=0; pIndex = (pIndex+1) % phrases.length; setTimeout(typeNext, 600); }, 900);
+  }
+}
+typeNext();
+
+// emblem click scroll to top
+document.getElementById('emblem').addEventListener('click', ()=> window.scrollTo({top:0, behavior:'smooth'}));
+
+// simple visitor counter (local only)
+const vcountEl = document.getElementById('vcount');
+let v = localStorage.getItem('cybertorque_visits') || 0;
+v = Number(v) + 1;
+localStorage.setItem('cybertorque_visits', v);
+vcountEl.textContent = v;
+
+// reveal animations
+document.addEventListener('DOMContentLoaded', ()=>{
+  document.querySelectorAll('.fade').forEach((el,i)=> setTimeout(()=> el.classList.add('show'), i*160));
+});
+</script>
+</body>
+</html>
